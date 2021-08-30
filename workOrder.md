@@ -176,3 +176,116 @@ post http://localhost:8080/workOrder/submission
 }
 ```
 
+## 查看工单详情
+
+### 接口说明
+
+用户点击工单列表中的某一个工单，调用此接口获取工单详细信息，接口返回工单发起用户的详细信息，工单流程详细信息，及工单本身信息。注意，不会返回工单附件二进制文件，如果工单没有附件，那么attachmentName字段为null。
+
+### 提交地址
+
+post http://localhost:8080/workOrder/detail
+
+### 请求参数
+
+变量定义：
+
+| 字段名  | 类型   | 必输 | 默认值 | 说明                         |
+| ------- | ------ | ---- | ------ | ---------------------------- |
+| workOrderId | int    | 是   |  | 要查询的工单Id |
+
+
+请求参数示例：
+
+```json
+{
+    "workOrderId":9
+}
+```
+
+### 成功返回
+
+```json
+{
+    "code": 200,
+    "message": "成功",
+    "data": {
+        "flowNodeId": 3,
+        "initiator": {
+            "studentId": 2019012617,
+            "collegeName": "计算机学院",
+            "role": "UNDERGRADUATE",
+            "createTime": "2021-08-16 22:11:33",
+            "grade": 1,
+            "name": "张三",
+            "className": "软工1902",
+            "updateTime": "2021-08-17 16:11:24",
+            "majorName": "软件工程",
+            "id": 1
+        },
+        "initiatorId": 1,
+        "updateTime": "2021-08-27 16:07:40",
+        "title": "申请GPU2",
+        "isFinished": 1,
+        "content": "申请xxx型号GPU使用2周",
+        "deleted": 0,
+        "createTime": "2021-08-26 16:04:19",
+        "attachmentName": null,
+        "id": 9,
+        "isExamined": 1,
+        "flowId": 1,
+        "flow": {
+            "deleted": 0,
+            "createTime": "2021-08-16T14:11:33.000+0000",
+            "name": "申请GPU",
+            "description": "test flow",
+            "updateTime": "2021-08-16T14:11:33.000+0000",
+            "id": 1,
+            "flowNodeList": [
+                {
+                    "id": 1,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-16 22:11:33",
+                    "deleted": 0,
+                    "flowId": 1,
+                    "approverId": 2,
+                    "nodeOrder": 0,
+                    "nextId": 2
+                },
+                {
+                    "id": 2,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-16 22:11:33",
+                    "deleted": 0,
+                    "flowId": 1,
+                    "approverId": 3,
+                    "nodeOrder": 1,
+                    "nextId": 3
+                },
+                {
+                    "id": 3,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-16 22:11:33",
+                    "deleted": 0,
+                    "flowId": 1,
+                    "approverId": 4,
+                    "nodeOrder": 2,
+                    "nextId": null
+                }
+            ],
+            "currentFlowNode": {
+                "id": 3,
+                "createTime": "2021-08-16 22:11:33",
+                "updateTime": "2021-08-16 22:11:33",
+                "deleted": 0,
+                "flowId": 1,
+                "approverId": 4,
+                "nodeOrder": 2,
+                "nextId": null
+            }
+        },
+        "status": 2
+    }
+}
+```
+
