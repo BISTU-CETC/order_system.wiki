@@ -190,9 +190,9 @@ post http://localhost:8080/workOrder/detail
 
 变量定义：
 
-| 字段名  | 类型   | 必输 | 默认值 | 说明                         |
-| ------- | ------ | ---- | ------ | ---------------------------- |
-| workOrderId | int    | 是   |  | 要查询的工单Id |
+| 字段名      | 类型 | 必输 | 默认值 | 说明           |
+| ----------- | ---- | ---- | ------ | -------------- |
+| workOrderId | int  | 是   |        | 要查询的工单Id |
 
 
 请求参数示例：
@@ -217,29 +217,29 @@ post http://localhost:8080/workOrder/detail
             "role": "UNDERGRADUATE",
             "createTime": "2021-08-16 22:11:33",
             "grade": 1,
-            "name": "张三",
+            "name": "文超",
             "className": "软工1902",
             "updateTime": "2021-08-17 16:11:24",
             "majorName": "软件工程",
             "id": 1
         },
         "initiatorId": 1,
-        "updateTime": "2021-08-27 16:07:40",
+        "updateTime": "2021-08-30 15:30:55",
         "title": "申请GPU2",
         "isFinished": 1,
         "content": "申请xxx型号GPU使用2周",
         "deleted": 0,
         "createTime": "2021-08-26 16:04:19",
-        "attachmentName": null,
+        "attachmentName": "测试文件",
         "id": 9,
         "isExamined": 1,
         "flowId": 1,
         "flow": {
             "deleted": 0,
-            "createTime": "2021-08-16T14:11:33.000+0000",
+            "createTime": "2021-08-16 22:11:33",
             "name": "申请GPU",
             "description": "test flow",
-            "updateTime": "2021-08-16T14:11:33.000+0000",
+            "updateTime": "2021-08-16 22:11:33",
             "id": 1,
             "flowNodeList": [
                 {
@@ -289,3 +289,104 @@ post http://localhost:8080/workOrder/detail
 }
 ```
 
+
+## 查看历史工单详情
+
+### 接口说明
+
+与查看工单详情接口相似,不再赘述.
+
+### 提交地址
+
+post http://localhost:8080/workOrder/history/detail
+
+### 请求参数
+
+变量定义：
+
+| 字段名             | 类型 | 必输 | 默认值 | 说明               |
+| ------------------ | ---- | ---- | ------ | ------------------ |
+| workOrderHistoryId | int  | 是   |        | 要查询的历史工单Id |
+
+
+请求参数示例：
+
+```json
+{
+    "workOrderHistoryId":9
+}
+```
+
+### 成功返回
+
+```json
+{
+    "code": 200,
+    "message": "成功",
+    "data": {
+        "deleted": 0,
+        "createTime": "2021-08-27 16:07:40",
+        "initiator": {
+            "studentId": 2019012617,
+            "collegeName": "计算机学院",
+            "role": "UNDERGRADUATE",
+            "createTime": "2021-08-16 22:11:33",
+            "grade": 1,
+            "name": "文超",
+            "className": "软工1902",
+            "updateTime": "2021-08-17 16:11:24",
+            "majorName": "软件工程",
+            "id": 1
+        },
+        "initiatorId": 1,
+        "updateTime": "2021-08-27 16:07:40",
+        "attachmentName": null,
+        "id": 1,
+        "title": "申请GPU2",
+        "flowId": 1,
+        "content": "申请xxx型号GPU使用2周",
+        "flow": {
+            "deleted": 0,
+            "createTime": "2021-08-16 22:11:33",
+            "name": "申请GPU",
+            "description": "test flow",
+            "updateTime": "2021-08-16 22:11:33",
+            "id": 1,
+            "flowNodeList": [
+                {
+                    "id": 1,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-16 22:11:33",
+                    "deleted": 0,
+                    "flowId": 1,
+                    "approverId": 2,
+                    "nodeOrder": 0,
+                    "nextId": 2
+                },
+                {
+                    "id": 2,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-16 22:11:33",
+                    "deleted": 0,
+                    "flowId": 1,
+                    "approverId": 3,
+                    "nodeOrder": 1,
+                    "nextId": 3
+                },
+                {
+                    "id": 3,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-16 22:11:33",
+                    "deleted": 0,
+                    "flowId": 1,
+                    "approverId": 4,
+                    "nodeOrder": 2,
+                    "nextId": null
+                }
+            ],
+            "currentFlowNode": null
+        },
+        "status": 2
+    }
+}
+```
