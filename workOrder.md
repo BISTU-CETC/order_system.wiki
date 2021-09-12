@@ -8,7 +8,7 @@
 
 ### 提交地址
 
-post http://localhost:8080/workOrder/list
+get http://localhost:8080/workOrders
 
 ### 请求参数
 
@@ -18,16 +18,12 @@ post http://localhost:8080/workOrder/list
 | ------- | ------ | ---- | ------ | ---------------------------- |
 | size    | int    | 否   | 10     | 页记录数                     |
 | current | int    | 否   | 1      | 页数                         |
-| title   | string | 否   | NULL   | 工单标题（可以是标题一部分） |
+| title   | string | 否   | ""     | 工单标题（可以是标题一部分） |
 
 请求参数示例：
 
-```json
-{
-    "size":5,
-    "current":1,
-    "title":"测试工单"
-}
+```
+http://localhost:8080/workOrders?title=工单&size=10&current=1
 ```
 
 ### 成功返回
@@ -37,32 +33,264 @@ post http://localhost:8080/workOrder/list
     "code": 200,
     "message": "成功",
     "data": {
-        "total": 1,
-        "current": 1,
-        "size": 10,
-        "records": [
-            {
-                "id": 4,
-                "isExamined": 0,
-                "initiatorId": null,
-                "flowId": 1,
-                "title": "测试工单4",
-                "createTime": "2021-08-16 14:11:33",
-                "updateTime": "2021-08-16 14:11:33",
-                "attachment": null,
-                "attachmentName": "info.docx",
-                "status": 0,
-                "content": "申请GPU",
-                "deleted": null,
-                "studentId": "2019010433",
-                "jobId": null,
-                "initiatorName": "文超",
-                "flowName": "test flow",
-                "attachmentUrl": "http://127.0.0.1:8080/attachment/info.docx",
-                "size": 10,
-                "current": 1
-            }
-        ]
+        "result": {
+            "records": [
+                {
+                    "result": {
+                        "id": 1,
+                        "createTime": "2021-08-16 22:11:33",
+                        "updateTime": "2021-09-10 16:40:52",
+                        "deleted": 0,
+                        "isExamined": 1,
+                        "initiatorId": 1,
+                        "flowId": 1,
+                        "title": "测试工单1",
+                        "attachment": null,
+                        "attachmentName": null,
+                        "status": 2,
+                        "content": "申请GPU",
+                        "flowNodeId": 3,
+                        "isFinished": 1
+                    },
+                    "detailInfo": {
+                        "initiator": {
+                            "result": {
+                                "id": 1,
+                                "createTime": "2021-08-16 22:11:33",
+                                "updateTime": "2021-08-17 16:11:24",
+                                "deleted": 0,
+                                "openId": null,
+                                "sessionKey": null,
+                                "name": "文超",
+                                "infoComplete": 1,
+                                "gender": null,
+                                "avatarUrl": null,
+                                "nickName": null,
+                                "collegeId": 1,
+                                "majorId": 1,
+                                "classId": 1,
+                                "grade": 1,
+                                "studentId": "2019012617",
+                                "secondaryDeptId": null,
+                                "jobId": null
+                            },
+                            "detailInfo": {
+                                "college": {
+                                    "id": 1,
+                                    "name": "计算机学院"
+                                },
+                                "role": {
+                                    "id": 6,
+                                    "createTime": null,
+                                    "updateTime": null,
+                                    "deleted": 0,
+                                    "name": "UNDERGRADUATE"
+                                },
+                                "major": {
+                                    "id": 1,
+                                    "name": "软件工程",
+                                    "collegeId": 1
+                                },
+                                "class": {
+                                    "id": 1,
+                                    "name": "软工1902",
+                                    "majorId": 1
+                                }
+                            }
+                        },
+                        "flow": {
+                            "result": {
+                                "id": 1,
+                                "createTime": "2021-08-16 22:11:33",
+                                "updateTime": "2021-08-16 22:11:33",
+                                "deleted": 0,
+                                "description": "test flow",
+                                "name": "申请GPU"
+                            },
+                            "detailInfo": {
+                                "flowNodeList": [
+                                    {
+                                        "id": 1,
+                                        "createTime": "2021-08-16 22:11:33",
+                                        "updateTime": "2021-08-16 22:11:33",
+                                        "deleted": 0,
+                                        "flowId": 1,
+                                        "approverId": 2,
+                                        "nodeOrder": 0,
+                                        "nextId": 2
+                                    },
+                                    {
+                                        "id": 2,
+                                        "createTime": "2021-08-16 22:11:33",
+                                        "updateTime": "2021-08-16 22:11:33",
+                                        "deleted": 0,
+                                        "flowId": 1,
+                                        "approverId": 2,
+                                        "nodeOrder": 1,
+                                        "nextId": 3
+                                    },
+                                    {
+                                        "id": 3,
+                                        "createTime": "2021-08-16 22:11:33",
+                                        "updateTime": "2021-08-16 22:11:33",
+                                        "deleted": 0,
+                                        "flowId": 1,
+                                        "approverId": 3,
+                                        "nodeOrder": 2,
+                                        "nextId": null
+                                    }
+                                ]
+                            }
+                        },
+                        "currentFlowNode": {
+                            "id": 3,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 3,
+                            "nodeOrder": 2,
+                            "nextId": null
+                        }
+                    }
+                },
+                {
+                    "result": {
+                        "id": 2,
+                        "createTime": "2021-08-16 22:11:33",
+                        "updateTime": "2021-08-16 22:11:33",
+                        "deleted": 0,
+                        "isExamined": 0,
+                        "initiatorId": 1,
+                        "flowId": 1,
+                        "title": "测试工单2",
+                        "attachment": null,
+                        "attachmentName": null,
+                        "status": 0,
+                        "content": "申请GPU",
+                        "flowNodeId": 1,
+                        "isFinished": 0
+                    },
+                    "detailInfo": {
+                        "initiator": {
+                            "result": {
+                                "id": 1,
+                                "createTime": "2021-08-16 22:11:33",
+                                "updateTime": "2021-08-17 16:11:24",
+                                "deleted": 0,
+                                "openId": null,
+                                "sessionKey": null,
+                                "name": "文超",
+                                "infoComplete": 1,
+                                "gender": null,
+                                "avatarUrl": null,
+                                "nickName": null,
+                                "collegeId": 1,
+                                "majorId": 1,
+                                "classId": 1,
+                                "grade": 1,
+                                "studentId": "2019012617",
+                                "secondaryDeptId": null,
+                                "jobId": null
+                            },
+                            "detailInfo": {
+                                "college": {
+                                    "id": 1,
+                                    "name": "计算机学院"
+                                },
+                                "role": {
+                                    "id": 6,
+                                    "createTime": null,
+                                    "updateTime": null,
+                                    "deleted": 0,
+                                    "name": "UNDERGRADUATE"
+                                },
+                                "major": {
+                                    "id": 1,
+                                    "name": "软件工程",
+                                    "collegeId": 1
+                                },
+                                "class": {
+                                    "id": 1,
+                                    "name": "软工1902",
+                                    "majorId": 1
+                                }
+                            }
+                        },
+                        "flow": {
+                            "result": {
+                                "id": 1,
+                                "createTime": "2021-08-16 22:11:33",
+                                "updateTime": "2021-08-16 22:11:33",
+                                "deleted": 0,
+                                "description": "test flow",
+                                "name": "申请GPU"
+                            },
+                            "detailInfo": {
+                                "flowNodeList": [
+                                    {
+                                        "id": 1,
+                                        "createTime": "2021-08-16 22:11:33",
+                                        "updateTime": "2021-08-16 22:11:33",
+                                        "deleted": 0,
+                                        "flowId": 1,
+                                        "approverId": 2,
+                                        "nodeOrder": 0,
+                                        "nextId": 2
+                                    },
+                                    {
+                                        "id": 2,
+                                        "createTime": "2021-08-16 22:11:33",
+                                        "updateTime": "2021-08-16 22:11:33",
+                                        "deleted": 0,
+                                        "flowId": 1,
+                                        "approverId": 2,
+                                        "nodeOrder": 1,
+                                        "nextId": 3
+                                    },
+                                    {
+                                        "id": 3,
+                                        "createTime": "2021-08-16 22:11:33",
+                                        "updateTime": "2021-08-16 22:11:33",
+                                        "deleted": 0,
+                                        "flowId": 1,
+                                        "approverId": 3,
+                                        "nodeOrder": 2,
+                                        "nextId": null
+                                    }
+                                ]
+                            }
+                        },
+                        "currentFlowNode": {
+                            "id": 1,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 2,
+                            "nodeOrder": 0,
+                            "nextId": 2
+                        }
+                    }
+                },
+                {
+                    ...
+                },
+                {
+                    ...
+                },
+                {
+                    ...
+                }
+            ],
+            "total": 5,
+            "size": 5,
+            "current": 1,
+            "orders": [],
+            "hitCount": false,
+            "searchCount": true,
+            "pages": 1
+        }
     }
 }
 ```
@@ -75,7 +303,7 @@ post http://localhost:8080/workOrder/list
 
 ### 提交地址
 
-post http://localhost:8080/workOrder/attachment/工单id
+put http://localhost:8080/workOrder/attachment/{工单id}
 
 ### 请求参数
 
@@ -124,7 +352,7 @@ Content-Disposition: form-data; name="attachment"; filename="试着忘记.mp3"; 
 
 ### 提交地址
 
-get http://localhost:8080/workOrder/attachment/工单id
+get http://localhost:8080/workOrder/attachment/{工单id}
 
 ### 请求参数
 
@@ -142,24 +370,22 @@ get http://localhost:8080/workOrder/attachment/工单id
 
 ### 提交地址
 
-post http://localhost:8080/workOrder/submission
+post http://localhost:8080/workOrder
 
 ### 请求参数
 
 变量定义：
 
-| 字段名      | 类型   | 必输 | 默认值 | 说明                 |
-| ----------- | ------ | ---- | ------ | -------------------- |
-| initiatorId | int    | 是   |        | 工单发起者Id         |
-| flowId      | int    | 是   |        | 工单对应的流程Id     |
-| content     | string | 是   |        | 对工单需求的详细说明 |
-| title       | string | 是   |        | 工单标题             |
+| 字段名  | 类型   | 必输 | 默认值 | 说明                 |
+| ------- | ------ | ---- | ------ | -------------------- |
+| flowId  | int    | 是   |        | 工单对应的流程Id     |
+| content | string | 是   |        | 对工单需求的详细说明 |
+| title   | string | 是   |        | 工单标题             |
 
 请求参数示例：
 
 ```json
 {
-    "initiatorId":5,
     "flowId":1,
     "content":"具体内容神略",
     "title":"申请xxx工单"
@@ -184,7 +410,7 @@ post http://localhost:8080/workOrder/submission
 
 ### 提交地址
 
-post http://localhost:8080/workOrder/detail
+get http://localhost:8080/workOrder/detail
 
 ### 请求参数
 
@@ -197,10 +423,8 @@ post http://localhost:8080/workOrder/detail
 
 请求参数示例：
 
-```json
-{
-    "workOrderId":9
-}
+```
+http://localhost:8080/workOrder/detail?workOrderId=12
 ```
 
 ### 成功返回
@@ -210,81 +434,123 @@ post http://localhost:8080/workOrder/detail
     "code": 200,
     "message": "成功",
     "data": {
-        "flowNodeId": 3,
-        "initiator": {
-            "studentId": 2019012617,
-            "collegeName": "计算机学院",
-            "role": "UNDERGRADUATE",
-            "createTime": "2021-08-16 22:11:33",
-            "grade": 1,
-            "name": "文超",
-            "className": "软工1902",
-            "updateTime": "2021-08-17 16:11:24",
-            "majorName": "软件工程",
-            "id": 1
-        },
-        "initiatorId": 1,
-        "updateTime": "2021-08-30 15:30:55",
-        "title": "申请GPU2",
-        "isFinished": 1,
-        "content": "申请xxx型号GPU使用2周",
-        "deleted": 0,
-        "createTime": "2021-08-26 16:04:19",
-        "attachmentName": "测试文件",
-        "id": 9,
-        "isExamined": 1,
-        "flowId": 1,
-        "flow": {
+        "result": {
+            "id": 12,
+            "createTime": "2021-09-10 15:27:49",
+            "updateTime": "2021-09-10 15:36:10",
             "deleted": 0,
-            "createTime": "2021-08-16 22:11:33",
-            "name": "申请GPU",
-            "description": "test flow",
-            "updateTime": "2021-08-16 22:11:33",
-            "id": 1,
-            "flowNodeList": [
-                {
+            "isExamined": 0,
+            "initiatorId": 1,
+            "flowId": 1,
+            "title": "测试整个工作流程",
+            "attachment": null,
+            "attachmentName": null,
+            "status": 3,
+            "content": "测试整个工作流程",
+            "flowNodeId": 1,
+            "isFinished": 1
+        },
+        "detailInfo": {
+            "initiator": {
+                "result": {
+                    "id": 1,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-17 16:11:24",
+                    "deleted": 0,
+                    "openId": null,
+                    "sessionKey": null,
+                    "name": "文超",
+                    "infoComplete": 1,
+                    "gender": null,
+                    "avatarUrl": null,
+                    "nickName": null,
+                    "collegeId": 1,
+                    "majorId": 1,
+                    "classId": 1,
+                    "grade": 1,
+                    "studentId": "2019012617",
+                    "secondaryDeptId": null,
+                    "jobId": null
+                },
+                "detailInfo": {
+                    "college": {
+                        "id": 1,
+                        "name": "计算机学院"
+                    },
+                    "role": {
+                        "id": 6,
+                        "createTime": null,
+                        "updateTime": null,
+                        "deleted": 0,
+                        "name": "UNDERGRADUATE"
+                    },
+                    "major": {
+                        "id": 1,
+                        "name": "软件工程",
+                        "collegeId": 1
+                    },
+                    "class": {
+                        "id": 1,
+                        "name": "软工1902",
+                        "majorId": 1
+                    }
+                }
+            },
+            "flow": {
+                "result": {
                     "id": 1,
                     "createTime": "2021-08-16 22:11:33",
                     "updateTime": "2021-08-16 22:11:33",
                     "deleted": 0,
-                    "flowId": 1,
-                    "approverId": 2,
-                    "nodeOrder": 0,
-                    "nextId": 2
+                    "description": "test flow",
+                    "name": "申请GPU"
                 },
-                {
-                    "id": 2,
-                    "createTime": "2021-08-16 22:11:33",
-                    "updateTime": "2021-08-16 22:11:33",
-                    "deleted": 0,
-                    "flowId": 1,
-                    "approverId": 3,
-                    "nodeOrder": 1,
-                    "nextId": 3
-                },
-                {
-                    "id": 3,
-                    "createTime": "2021-08-16 22:11:33",
-                    "updateTime": "2021-08-16 22:11:33",
-                    "deleted": 0,
-                    "flowId": 1,
-                    "approverId": 4,
-                    "nodeOrder": 2,
-                    "nextId": null
+                "detailInfo": {
+                    "flowNodeList": [
+                        {
+                            "id": 1,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 2,
+                            "nodeOrder": 0,
+                            "nextId": 2
+                        },
+                        {
+                            "id": 2,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 2,
+                            "nodeOrder": 1,
+                            "nextId": 3
+                        },
+                        {
+                            "id": 3,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 3,
+                            "nodeOrder": 2,
+                            "nextId": null
+                        }
+                    ]
                 }
-            ],
+            },
             "currentFlowNode": {
-                "id": 3,
+                "id": 1,
                 "createTime": "2021-08-16 22:11:33",
                 "updateTime": "2021-08-16 22:11:33",
                 "deleted": 0,
                 "flowId": 1,
-                "approverId": 4,
-                "nodeOrder": 2,
-                "nextId": null
+                "approverId": 2,
+                "nodeOrder": 0,
+                "nextId": 2
             }
-        },
-        "status": 2
+        }
     }
 }
 ```
@@ -298,7 +564,7 @@ post http://localhost:8080/workOrder/detail
 
 ### 提交地址
 
-post http://localhost:8080/workOrder/history/detail
+get http://localhost:8080/workOrder/history/detail
 
 ### 请求参数
 
@@ -311,10 +577,8 @@ post http://localhost:8080/workOrder/history/detail
 
 请求参数示例：
 
-```json
-{
-    "workOrderHistoryId":9
-}
+```
+http://localhost:8080/workOrder/history/detail?workOrderHistoryId=1
 ```
 
 ### 成功返回
@@ -324,69 +588,113 @@ post http://localhost:8080/workOrder/history/detail
     "code": 200,
     "message": "成功",
     "data": {
-        "deleted": 0,
-        "createTime": "2021-08-27 16:07:40",
-        "initiator": {
-            "studentId": 2019012617,
-            "collegeName": "计算机学院",
-            "role": "UNDERGRADUATE",
-            "createTime": "2021-08-16 22:11:33",
-            "grade": 1,
-            "name": "文超",
-            "className": "软工1902",
-            "updateTime": "2021-08-17 16:11:24",
-            "majorName": "软件工程",
-            "id": 1
-        },
-        "initiatorId": 1,
-        "updateTime": "2021-08-27 16:07:40",
-        "attachmentName": null,
-        "id": 1,
-        "title": "申请GPU2",
-        "flowId": 1,
-        "content": "申请xxx型号GPU使用2周",
-        "flow": {
-            "deleted": 0,
-            "createTime": "2021-08-16 22:11:33",
-            "name": "申请GPU",
-            "description": "test flow",
-            "updateTime": "2021-08-16 22:11:33",
+        "result": {
             "id": 1,
-            "flowNodeList": [
-                {
+            "createTime": "2021-08-27 16:07:40",
+            "updateTime": "2021-08-27 16:07:40",
+            "deleted": 0,
+            "workOrderId": null,
+            "flowNodeId": null,
+            "initiatorId": 1,
+            "flowId": 1,
+            "title": "申请GPU2",
+            "attachment": null,
+            "attachmentName": null,
+            "status": 2,
+            "content": "申请xxx型号GPU使用2周"
+        },
+        "detailInfo": {
+            "initiator": {
+                "result": {
+                    "id": 1,
+                    "createTime": "2021-08-16 22:11:33",
+                    "updateTime": "2021-08-17 16:11:24",
+                    "deleted": 0,
+                    "openId": null,
+                    "sessionKey": null,
+                    "name": "文超",
+                    "infoComplete": 1,
+                    "gender": null,
+                    "avatarUrl": null,
+                    "nickName": null,
+                    "collegeId": 1,
+                    "majorId": 1,
+                    "classId": 1,
+                    "grade": 1,
+                    "studentId": "2019012617",
+                    "secondaryDeptId": null,
+                    "jobId": null
+                },
+                "detailInfo": {
+                    "college": {
+                        "id": 1,
+                        "name": "计算机学院"
+                    },
+                    "role": {
+                        "id": 6,
+                        "createTime": null,
+                        "updateTime": null,
+                        "deleted": 0,
+                        "name": "UNDERGRADUATE"
+                    },
+                    "major": {
+                        "id": 1,
+                        "name": "软件工程",
+                        "collegeId": 1
+                    },
+                    "class": {
+                        "id": 1,
+                        "name": "软工1902",
+                        "majorId": 1
+                    }
+                }
+            },
+            "flow": {
+                "result": {
                     "id": 1,
                     "createTime": "2021-08-16 22:11:33",
                     "updateTime": "2021-08-16 22:11:33",
                     "deleted": 0,
-                    "flowId": 1,
-                    "approverId": 2,
-                    "nodeOrder": 0,
-                    "nextId": 2
+                    "description": "test flow",
+                    "name": "申请GPU"
                 },
-                {
-                    "id": 2,
-                    "createTime": "2021-08-16 22:11:33",
-                    "updateTime": "2021-08-16 22:11:33",
-                    "deleted": 0,
-                    "flowId": 1,
-                    "approverId": 3,
-                    "nodeOrder": 1,
-                    "nextId": 3
-                },
-                {
-                    "id": 3,
-                    "createTime": "2021-08-16 22:11:33",
-                    "updateTime": "2021-08-16 22:11:33",
-                    "deleted": 0,
-                    "flowId": 1,
-                    "approverId": 4,
-                    "nodeOrder": 2,
-                    "nextId": null
+                "detailInfo": {
+                    "flowNodeList": [
+                        {
+                            "id": 1,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 2,
+                            "nodeOrder": 0,
+                            "nextId": 2
+                        },
+                        {
+                            "id": 2,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 2,
+                            "nodeOrder": 1,
+                            "nextId": 3
+                        },
+                        {
+                            "id": 3,
+                            "createTime": "2021-08-16 22:11:33",
+                            "updateTime": "2021-08-16 22:11:33",
+                            "deleted": 0,
+                            "flowId": 1,
+                            "approverId": 3,
+                            "nodeOrder": 2,
+                            "nextId": null
+                        }
+                    ]
                 }
-            ],
+            },
             "currentFlowNode": null
-        },
-        "status": 2
+        }
     }
 }
 ```
