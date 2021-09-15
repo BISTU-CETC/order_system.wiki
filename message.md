@@ -144,7 +144,7 @@ post http://localhost:8080/message/sendMessage
 ## 上传附件
 
 ## 请求地址
-put http://localhost:8080/upLoadAttachment/消息id
+put http://localhost:8080/message/upLoadAttachment/消息id
 
 ### 请求参数
 参数说明：附件放在HTTP请求体中，只能是单个最大16M文件，HTTP的MIME类型是：multipart/form-data
@@ -156,7 +156,7 @@ put http://localhost:8080/upLoadAttachment/消息id
 ## 下载附件
 
 ## 请求地址
-get http://localhost:8080/downLoadAttachment/消息id
+get http://localhost:8080/message/downLoadAttachment/消息id
 
 ### 请求参数
 无
@@ -167,8 +167,8 @@ get http://localhost:8080/downLoadAttachment/消息id
 
 ## 删除消息
 
-## 请求地址
-put http://localhost:8080/deleteMsg/消息id
+### 请求地址
+put http://localhost:8080/message/deleteMsg/消息id
 
 ### 请求参数
 无
