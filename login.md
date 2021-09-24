@@ -142,7 +142,7 @@ put http://localhost:8080/auth/userInfoCompletion
 			* 教师角色对应的id
 			* 领导角色对应的id
 
-	* 如果roleId属于student类别，以下参数必填：majorId、clazzId、grade、studentId
+	* 如果roleId属于student类别，以下参数必填：majorId、clazzName、grade、studentId
 
 	* 如果roleId属于teacher类别，以下参数必填：secondaryDeptId、jobId
 
