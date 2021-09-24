@@ -200,7 +200,7 @@ put http://localhost:8080/users
 | collegeId       | int    | 是   |        | 学院id     |
 |                 |        |      |        |            |
 | majorId         | int    | 是   |        | 专业id     |
-| classId         | int    | 是   |        | 班级id     |
+| clazzName       | string | 是   |        | 班级名字   |
 | grade           | int    | 是   |        | 学生年级   |
 | studentId       | string | 是   |        | 学号       |
 |                 |        |      |        |            |
@@ -218,7 +218,7 @@ put http://localhost:8080/users
 		* 教师角色对应的id
 		* 领导角色对应的id
 	
-* 如果roleId属于student类别，以下参数必填：majorId、clazzId、grade、studentId
+* 如果roleId属于student类别，以下参数必填：majorId、clazzName、grade、studentId
 
 * 如果roleId属于teacher类别，以下参数必填：secondaryDeptId、jobId
 * 该接口不提供修改用户角色功能，传入的roleId参数只用于判断更新的用户类型
@@ -227,17 +227,108 @@ put http://localhost:8080/users
 
 ```json
 {
-    id: 1,
-    name: "wc",
-    roleId: "6",
-    collegeId: "计算机学院",
+    "id": 1,
+    "name": "文超",
+    "roleId": "6",
+    "collegeId": "2",
     
-    majorId: "软件工程",
-    clazzId: "1",
-    grade: 1,
-    studentId: "87687576567"
+    "majorId": "1",
+    "clazzName": "软工1902",
+    "grade": 1,
+    "studentId": "87687576567"
 }
 ```
 
 ### 成功返回
+
+```json
+{
+    "code": 200,
+    "message": "成功",
+    "data": {
+        "result": {
+            "id": 1,
+            "createTime": "2021-08-16 22:11:33",
+            "updateTime": "2021-09-24 16:33:22",
+            "deleted": 0,
+            "openId": null,
+            "sessionKey": null,
+            "name": "文超",
+            "infoComplete": 0,
+            "gender": null,
+            "avatarUrl": null,
+            "nickName": null,
+            "collegeId": 2,
+            "majorId": 1,
+            "clazzName": "软工1902",
+            "grade": 1,
+            "studentId": "87687576567",
+            "secondaryDeptId": null,
+            "jobId": null,
+            "isLock": 0
+        },
+        "detailInfo": {
+            "college": {
+                "id": 2,
+                "name": "理学院"
+            },
+            "major": {
+                "id": 1,
+                "name": "软件工程",
+                "collegeId": 1
+            },
+            "roleList": [
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
+                },
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
+                },
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
+                },
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
+                },
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
+                },
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
+                }
+            ]
+        }
+    }
+}
+```
 
