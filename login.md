@@ -106,7 +106,7 @@ put http://localhost:8080/auth/userInfoCompletion
 | collegeId       | int    | 是   |        | 学院id     |
 |                 |        |      |        |            |
 | majorId         | int    | 是   |        | 专业id     |
-| classId         | int    | 是   |        | 班级id     |
+| clazzName       | string | 是   |        | 班级名称   |
 | grade           | int    | 是   |        | 学生年级   |
 | studentId       | string | 是   |        | 学号       |
 |                 |        |      |        |            |
@@ -125,7 +125,7 @@ put http://localhost:8080/auth/userInfoCompletion
     ,"collegeId":2
    
     ,"majorId":1
-    ,"classId":1
+    ,"clazzName":"软工1902"
     ,"grade":1
     ,"studentId":"2019012617"
 }
@@ -156,7 +156,7 @@ put http://localhost:8080/auth/userInfoCompletion
         "result": {
             "id": 1,
             "createTime": "2021-08-16 22:11:33",
-            "updateTime": "2021-09-24 15:38:21",
+            "updateTime": "2021-09-24 16:26:00",
             "deleted": 0,
             "openId": "ofVnE4tSuvWvRiI2OnSra1kdh-5E",
             "sessionKey": "3zwZbNdXM44bvKiv62jB7w==",
@@ -167,7 +167,7 @@ put http://localhost:8080/auth/userInfoCompletion
             "nickName": null,
             "collegeId": 2,
             "majorId": 1,
-            "classId": 1,
+            "clazzName": "软工1903",
             "grade": 1,
             "studentId": "2019012617",
             "secondaryDeptId": null,
@@ -216,13 +216,16 @@ put http://localhost:8080/auth/userInfoCompletion
                     "deleted": 0,
                     "name": "UNDERGRADUATE",
                     "text": "本科生"
+                },
+                {
+                    "id": 6,
+                    "createTime": null,
+                    "updateTime": null,
+                    "deleted": 0,
+                    "name": "UNDERGRADUATE",
+                    "text": "本科生"
                 }
-            ],
-            "class": {
-                "id": 1,
-                "name": "软工1902",
-                "majorId": 1
-            }
+            ]
         }
     }
 }
