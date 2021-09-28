@@ -8,7 +8,7 @@
 
 ### 提交地址
 
-post http://localhost:8080/admin/messages/{case}
+post /admin/messages/{case}
 
 ### MIME类型
 
@@ -49,7 +49,7 @@ application/json
 
 ### 提交地址
 
-get http://localhost:8080/admin/messages
+get /admin/messages
 
 ### MIME类型
 
@@ -86,7 +86,7 @@ get http://localhost:8080/admin/messages
 
 ### 提交地址
 
-put http://localhost:8080/admin/message
+put /admin/message
 
 ### MIME类型
 
@@ -124,7 +124,7 @@ application/json
 
 ### 提交地址
 
-delete http://localhost:8080/admin/messages
+delete /admin/messages
 
 ### MIME类型
 
