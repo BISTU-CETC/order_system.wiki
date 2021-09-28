@@ -8,7 +8,7 @@
 
 ### 提交地址
 
-get http://localhost:8080/workOrders
+get /workOrders
 
 ### 请求参数
 
@@ -23,7 +23,7 @@ get http://localhost:8080/workOrders
 请求参数示例：
 
 ```
-http://localhost:8080/workOrders?title=工单&size=10&current=1
+https://sp.bistucetc.com/backend-api/workOrders?title=工单&size=10&current=1
 ```
 
 ### 成功返回
@@ -303,7 +303,7 @@ http://localhost:8080/workOrders?title=工单&size=10&current=1
 
 ### 提交地址
 
-put http://localhost:8080/workOrder/attachment/{工单id}
+put /workOrder/attachment/{工单id}
 
 ### 请求参数
 
@@ -352,7 +352,7 @@ Content-Disposition: form-data; name="attachment"; filename="试着忘记.mp3"; 
 
 ### 提交地址
 
-get http://localhost:8080/workOrder/attachment/{工单id}
+get /workOrder/attachment/{工单id}
 
 ### 请求参数
 
@@ -370,7 +370,7 @@ get http://localhost:8080/workOrder/attachment/{工单id}
 
 ### 提交地址
 
-post http://localhost:8080/workOrder
+post /workOrder
 
 ### 请求参数
 
@@ -410,7 +410,7 @@ post http://localhost:8080/workOrder
 
 ### 提交地址
 
-get http://localhost:8080/workOrder/detail
+get /workOrder/detail
 
 ### 请求参数
 
@@ -424,7 +424,7 @@ get http://localhost:8080/workOrder/detail
 请求参数示例：
 
 ```
-http://localhost:8080/workOrder/detail?workOrderId=12
+workOrder/detail?workOrderId=12
 ```
 
 ### 成功返回
@@ -564,7 +564,7 @@ http://localhost:8080/workOrder/detail?workOrderId=12
 
 ### 提交地址
 
-get http://localhost:8080/workOrder/history/detail
+get /workOrder/history/detail
 
 ### 请求参数
 
@@ -578,7 +578,7 @@ get http://localhost:8080/workOrder/history/detail
 请求参数示例：
 
 ```
-http://localhost:8080/workOrder/history/detail?workOrderHistoryId=1
+workOrder/history/detail?workOrderHistoryId=1
 ```
 
 ### 成功返回
