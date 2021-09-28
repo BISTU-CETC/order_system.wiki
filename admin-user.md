@@ -8,7 +8,7 @@
 
 ### 提交地址
 
-get http://localhost:8080/users
+get /users
 
 ### 请求参数
 
@@ -155,16 +155,16 @@ roleCategory告诉服务器要查询的用户种类，如果传入"all"， 表�
 
 ### 提交地址
 
-put http://localhost:8080/lock/{id}/{status}
+put /lock/{id}/{status}
 
 ### 请求参数
 
 变量定义：
 
-| 字段名            | 类型   | 必输     | 默认值 | 说明                       |
-| ----------------- | ------ | -------- | ------ | -------------------------- |
-| id                | int    | 是       |        | 用户id                     |
-| status            | int    | 是       |        | 1表示锁定，0表示解锁       |
+| 字段名 | 类型 | 必输 | 默认值 | 说明                 |
+| ------ | ---- | ---- | ------ | -------------------- |
+| id     | int  | 是   |        | 用户id               |
+| status | int  | 是   |        | 1表示锁定，0表示解锁 |
 
 ### 成功返回
 
@@ -184,7 +184,7 @@ put http://localhost:8080/lock/{id}/{status}
 
 ### 提交地址
 
-put http://localhost:8080/users
+put /users
 
 ### 请求参数
 
@@ -217,7 +217,7 @@ put http://localhost:8080/users
 	* 前端应该选择用户的**非管理员**角色的id上传到后端接口，比如，如果用户A的角色是上述情况2，那么前端可以选择上传的角色idz只能是：
 		* 教师角色对应的id
 		* 领导角色对应的id
-	
+
 * 如果roleId属于student类别，以下参数必填：majorId、clazzName、grade、studentId
 
 * 如果roleId属于teacher类别，以下参数必填：secondaryDeptId、jobId
