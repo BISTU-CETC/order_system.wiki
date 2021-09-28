@@ -8,7 +8,7 @@
 
 ### 提交地址
 
-put http://localhost:8080/approval/pass
+put /approval/pass
 
 ### 请求参数
 
@@ -46,7 +46,7 @@ put http://localhost:8080/approval/pass
 
 ### 提交地址
 
-put http://localhost:8080/approval/reject
+put approval/reject
 
 ### 请求参数
 
@@ -84,7 +84,7 @@ put http://localhost:8080/approval/reject
 
 ### 提交地址
 
-get http://localhost:8080/approval/workOrders
+get approval/workOrders
 
 ### 请求参数
 
