@@ -5,7 +5,7 @@
 返回当前用户的收件箱
 
 ### 提交地址
-post http://localhost:8080/message/getReceiveMsg
+post /message/getReceiveMsg
 
 ### 请求参数
 ```json
@@ -74,7 +74,7 @@ post http://localhost:8080/message/getReceiveMsg
 ## 获取发件箱
 
 ### 提交地址
-post http://localhost:8080/message/getSendMsg
+post /message/getSendMsg
 
 ### 请求参数
 和收件箱一样
@@ -83,7 +83,7 @@ post http://localhost:8080/message/getSendMsg
 ## 获取消息详情
 
 ### 提交地址
-get http://localhost:8080/message/messageDetail/消息id
+get /message/messageDetail/消息id
 
 ### 请求参数
 无
@@ -114,7 +114,7 @@ get http://localhost:8080/message/messageDetail/消息id
 ## 发送消息
 
 ### 提交地址
-post http://localhost:8080/message/sendMessage
+post /message/sendMessage
 
 ### 请求参数
 ```json
@@ -144,7 +144,7 @@ post http://localhost:8080/message/sendMessage
 ## 上传附件
 
 ## 请求地址
-put http://localhost:8080/message/upLoadAttachment/消息id
+put /message/upLoadAttachment/消息id
 
 ### 请求参数
 参数说明：附件放在HTTP请求体中，只能是单个最大16M文件，HTTP的MIME类型是：multipart/form-data
@@ -156,7 +156,7 @@ put http://localhost:8080/message/upLoadAttachment/消息id
 ## 下载附件
 
 ## 请求地址
-get http://localhost:8080/message/downLoadAttachment/消息id
+get /message/downLoadAttachment/消息id
 
 ### 请求参数
 无
@@ -168,7 +168,7 @@ get http://localhost:8080/message/downLoadAttachment/消息id
 ## 删除消息
 
 ### 请求地址
-put http://localhost:8080/message/deleteMsg/消息id
+put /message/deleteMsg/消息id
 
 ### 请求参数
 无
