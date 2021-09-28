@@ -1,5 +1,9 @@
 # 基本说明
 
+## 后端接口统一baseUrl
+
+https://sp.bistucetc.com/backendApi/
+
 ## 登录验证
 
 接口采用token的方式来保证前端与后端间的身份验证。前端访问登录接口，后端返回一个token，之后每次访问后端接口都需要在header中带上token（token=xxxx）。token具有时间限制，该限制可由后端修改。
