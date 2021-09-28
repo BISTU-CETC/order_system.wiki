@@ -8,7 +8,7 @@
 
 ### 提交地址
 
-get http://localhost:8080/auth/login
+get /auth/login
 
 ### 请求参数
 
@@ -84,13 +84,14 @@ get http://localhost:8080/auth/login
 
 
 ## 用户信息完善接口
+
 ### 接口说明
 
 用户信息未完善的情况不能获取登录凭证，用此接口完善用户信息
 
 ### 提交地址
 
-put http://localhost:8080/auth/userInfoCompletion
+put /auth/userInfoCompletion
 
 ### 请求参数
 
@@ -138,13 +139,12 @@ put http://localhost:8080/auth/userInfoCompletion
 			* 一个用户同时是**教师**又是**领导**
 			* 一个用户同时是**教师**（还可以是领导）又是**管理员**（或业务员）
 			* 一个用户同时是**本科生**（或研究生）又是**管理员**（或业务员）
-		* 前端应该选择用户的**非管理员**角色的id上传到后端接口，比如，如果用户A的角色是上述情况2，那么前端可以选择上传的角色idz只能是：
+		* 前端应该选择用户的**非管理员**角色的id上传到后端接口，比如，如果用户A的角色是上述情况2，那么前端可以选择上传的角色id只能是：
 			* 教师角色对应的id
 			* 领导角色对应的id
-
-	* 如果roleId属于student类别，以下参数必填：majorId、clazzName、grade、studentId
-
+* 如果roleId属于student类别，以下参数必填：majorId、clazzName、grade、studentId
 	* 如果roleId属于teacher类别，以下参数必填：secondaryDeptId、jobId
+* 该接口对每个用户只能调用一次。
 
 ### 成功返回
 
