@@ -75,7 +75,7 @@ application/json
 | ------- | ------ | ---- | ------ | -------------------- |
 | id      | int    | 是   |        | 待修改的私信id       |
 | title   | string | 是   |        | 私信标题，不允许为空 |
-| content | string | 是   |        | 私信内容，不允许为空 |
+| description | string | 是   |        | 私信内容，不允许为空 |
 
 请求参数示例：
 
@@ -83,7 +83,7 @@ application/json
 {
       id: 1
       title: "关于账号授权",
-      content:"账号允许授权"
+      description :"账号允许授权"
 }
 ```
 
