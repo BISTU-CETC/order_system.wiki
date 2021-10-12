@@ -88,7 +88,10 @@ get /admin/messages
   * senderName: 发送者姓名,
   * receiverName: 接收者姓名,
   * createTime: 创建时间,
-  * 
+  * total: 返回的总记录数,
+  * size: 返回本页记录大小,
+  * current: 当前查询页码,      
+  * pages: 总页面数量
 
 
 ## 私信修改
