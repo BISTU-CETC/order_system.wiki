@@ -63,14 +63,18 @@ get /admin/messages
 | ------- | ------ | --------------- | ------ | ------------------------ |
 | title   | string | 与title二选一   | ""     | 根据私信标题**模糊查询** |
 | content | string | 与content二选一 | ""     | 根据私信内容**模糊查询** |
+| size       | int    | 否   | 10     | 指定页面条数                                                 |
+| current    | int    | 否   | 1      | 当前页数                                                     |
 
-注意：二者只传其一，且只能传一个。
+注意：title和content二者只传其一，且只能传一个。
 
 请求参数示例：
 
 ```json
 {
-      title: "授权"
+      title: "授权",
+      size: 10,
+      current: 1
 }
 ```
 
