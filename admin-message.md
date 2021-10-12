@@ -61,18 +61,20 @@ get /admin/messages
 
 | 字段名  | 类型   | 必输            | 默认值 | 说明                     |
 | ------- | ------ | --------------- | ------ | ------------------------ |
-| title   | string | 与title二选一   | ""     | 根据私信标题**模糊查询** |
-| content | string | 与content二选一 | ""     | 根据私信内容**模糊查询** |
+| title   | string |        否         | ""     | 根据私信标题**模糊查询** |
+| senderStudentJobId | string |     否    | ""     | 根据学号工号**模糊查询** |
+| receiverStudentJobId | string |   否      | ""     | 根据学号工号**模糊查询** |
 | size       | int    | 否   | 10     | 指定页面条数                                                 |
 | current    | int    | 否   | 1      | 当前页数                                                     |
 
-注意：title和content二者只传其一，且只能传一个。
+注意：所有查询条件都是选输，除了size和current有默认值外，其他查询条件符合以下规则：如果输入了（字段不为空且不为""），则将其用于检索条件；如果没有输入（""），则不将其作为检索条件。
 
 请求参数示例：
 
 ```json
 {
       title: "授权",
+      senderStudentJobId: "201902"
       size: 10,
       current: 1
 }
@@ -81,6 +83,13 @@ get /admin/messages
 ### 请求返回
 
 要求返回：私信本身的所有信息，私信发送者和接收者详细信息（可以调用后台UserDao接口）。
+必要信息如下:
+  * id: 私信id,
+  * senderName: 发送者姓名,
+  * receiverName: 接收者姓名,
+  * createTime: 创建时间,
+  * 
+
 
 ## 私信修改
 
