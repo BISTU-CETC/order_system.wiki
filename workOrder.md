@@ -431,116 +431,123 @@ workOrder/history/detail?workOrderHistoryId=1
 
 ```json
 {
-    "code": 200,
-    "message": "成功",
-    "data": {
-        "result": {
-            "id": 1,
-            "createTime": "2021-08-27 16:07:40",
-            "updateTime": "2021-08-27 16:07:40",
-            "deleted": 0,
-            "workOrderId": null,
-            "flowNodeId": null,
-            "initiatorId": 1,
-            "flowId": 1,
-            "title": "申请GPU2",
-            "attachment": null,
-            "attachmentName": null,
-            "status": 2,
-            "content": "申请xxx型号GPU使用2周"
+  "code": 200,
+  "message": "成功",
+  "data": {
+    "id": 2,
+    "createTime": null,
+    "updateTime": null,
+    "deleted": null,
+    "workOrderId": 11,
+    "beforeFinishedFlowNodeId": 3,
+    "beforeFinishedStatus": 0,
+    "workOrderVo": {
+      "id": 11,
+      "createTime": "2021-09-05 17:05:27",
+      "updateTime": "2021-09-05 17:12:24",
+      "deleted": 0,
+      "isExamined": 1,
+      "initiatorId": 1,
+      "flowId": 1,
+      "title": "测试pass接口",
+      "attachment": null,
+      "attachmentName": null,
+      "status": 1,
+      "content": "测试pass接口",
+      "flowNodeId": 3,
+      "isFinished": 1,
+      "attachmentSize": null,
+      "studentId": null,
+      "jobId": null,
+      "initiatorName": null,
+      "flowName": null,
+      "role": null,
+      "attachmentUrl": null,
+      "size": null,
+      "current": null,
+      "startDate": null,
+      "endDate": null,
+      "studentJobId": null,
+      "flow": {
+        "id": 1,
+        "createTime": null,
+        "updateTime": null,
+        "deleted": null,
+        "description": "test flow",
+        "name": "申请GPU"
+      },
+      "flowNode": {
+        "id": 3,
+        "createTime": null,
+        "updateTime": null,
+        "deleted": null,
+        "flowId": 1,
+        "approverId": 2,
+        "nodeOrder": 2,
+        "nextId": null
+      },
+      "initiator": {
+        "id": 1,
+        "createTime": "2021-08-16 22:11:33",
+        "updateTime": "2021-10-10 12:19:40",
+        "deleted": 0,
+        "openId": "ofVnE4tSuvWvRiI2OnSra1kdh-5E",
+        "unionId": "otiKwt5WckzTy4mignTRXIg_Ouv8",
+        "sessionKey": "3zwZbNdXM44bvKiv62jB7w==",
+        "name": "文超",
+        "infoComplete": 1,
+        "gender": null,
+        "avatarUrl": null,
+        "nickName": null,
+        "collegeId": 1,
+        "majorId": 1,
+        "clazzName": "软工1902",
+        "grade": 3,
+        "studentId": null,
+        "secondaryDeptId": 2,
+        "jobId": null,
+        "isLock": 0,
+        "token": null,
+        "collegeName": null,
+        "majorName": null,
+        "secondaryDeptName": null,
+        "roleId": null,
+        "roleCategory": null,
+        "major": {
+          "id": 1,
+          "name": "计算机学院",
+          "collegeId": null
         },
-        "detailInfo": {
-            "initiator": {
-                "result": {
-                    "id": 1,
-                    "createTime": "2021-08-16 22:11:33",
-                    "updateTime": "2021-08-17 16:11:24",
-                    "deleted": 0,
-                    "openId": null,
-                    "sessionKey": null,
-                    "name": "文超",
-                    "infoComplete": 1,
-                    "gender": null,
-                    "avatarUrl": null,
-                    "nickName": null,
-                    "collegeId": 1,
-                    "majorId": 1,
-                    "classId": 1,
-                    "grade": 1,
-                    "studentId": "2019012617",
-                    "secondaryDeptId": null,
-                    "jobId": null
-                },
-                "detailInfo": {
-                    "college": {
-                        "id": 1,
-                        "name": "计算机学院"
-                    },
-                    "role": {
-                        "id": 6,
-                        "createTime": null,
-                        "updateTime": null,
-                        "deleted": 0,
-                        "name": "UNDERGRADUATE"
-                    },
-                    "major": {
-                        "id": 1,
-                        "name": "软件工程",
-                        "collegeId": 1
-                    },
-                    "class": {
-                        "id": 1,
-                        "name": "软工1902",
-                        "majorId": 1
-                    }
-                }
-            },
-            "flow": {
-                "result": {
-                    "id": 1,
-                    "createTime": "2021-08-16 22:11:33",
-                    "updateTime": "2021-08-16 22:11:33",
-                    "deleted": 0,
-                    "description": "test flow",
-                    "name": "申请GPU"
-                },
-                "detailInfo": {
-                    "flowNodeList": [
-                        {
-                            "id": 1,
-                            "createTime": "2021-08-16 22:11:33",
-                            "updateTime": "2021-08-16 22:11:33",
-                            "deleted": 0,
-                            "flowId": 1,
-                            "approverId": 2,
-                            "nodeOrder": 0,
-                            "nextId": 2
-                        },
-                        {
-                            "id": 2,
-                            "createTime": "2021-08-16 22:11:33",
-                            "updateTime": "2021-08-16 22:11:33",
-                            "deleted": 0,
-                            "flowId": 1,
-                            "approverId": 2,
-                            "nodeOrder": 1,
-                            "nextId": 3
-                        },
-                        {
-                            "id": 3,
-                            "createTime": "2021-08-16 22:11:33",
-                            "updateTime": "2021-08-16 22:11:33",
-                            "deleted": 0,
-                            "flowId": 1,
-                            "approverId": 3,
-                            "nodeOrder": 2,
-                            "nextId": null
-                        }
-                    ]
-                }
-            },
-            "currentFlowNode": null
-        }
+        "secondaryDept": {
+          "id": 2,
+          "name": "实验中心",
+          "collegeId": null
+        },
+        "college": {
+          "id": 1,
+          "name": "计算机学院"
+        },
+        "roleList": [
+          {
+            "id": 6,
+            "createTime": null,
+            "updateTime": null,
+            "deleted": null,
+            "name": "UNDERGRADUATE",
+            "text": "本科生"
+          },
+          {
+            "id": 1,
+            "createTime": null,
+            "updateTime": null,
+            "deleted": null,
+            "name": "ADMIN",
+            "text": "管理员"
+          }
+        ],
+        "studentJobId": 2019012617
+      }
     }
+  }
 }
 ```
