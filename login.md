@@ -20,64 +20,73 @@ get /auth/login
 
 请求参数示例：
 
-```json
-{
-    "code":"013rdM0w3IQdSW27Xd4w3YCes30rdM0r"
-}
-```
-
 ### 成功返回
 
 ```json
 {
-    "code": 200,
-    "message": "成功",
-    "data": {
-        "result": {
-            "id": 1,
-            "createTime": "2021-08-16 22:11:33",
-            "updateTime": "2021-08-17 16:11:24",
-            "deleted": 0,
-            "openId": null,
-            "sessionKey": null,
-            "name": "文超",
-            "infoComplete": 1,
-            "gender": null,
-            "avatarUrl": null,
-            "nickName": null,
-            "collegeId": 1,
-            "majorId": 1,
-            "classId": 1,
-            "grade": 1,
-            "studentId": "2019012617",
-            "secondaryDeptId": null,
-            "jobId": null
-        },
-        "detailInfo": {
-            "college": {
-                "id": 1,
-                "name": "计算机学院"
-            },
-            "role": {
-                "id": 6,
-                "createTime": null,
-                "updateTime": null,
-                "deleted": 0,
-                "name": "UNDERGRADUATE"
-            },
-            "major": {
-                "id": 1,
-                "name": "软件工程",
-                "collegeId": 1
-            },
-            "class": {
-                "id": 1,
-                "name": "软工1902",
-                "majorId": 1
-            },
-            "token": "eyJhbGciOiJIUzUxMiIsInppcCI6IkdaSVAifQ.H4sIAAAAAAAAAKtWykxRsjLUUUqtKADSZsZGBkYmZsYmtQAfoCJDGQAAAA.551tmG_v8DpA3b4bO7wzgiN6_uvD9bOqJRztWrZhyUretZZK08Tx77EyUyBmmIFvQMJXC8MKIiOplpAXn2ZpQQ"
-        }
-    }
+  "code": 200,
+  "message": "成功",
+  "data": {
+    "id": 1,
+    "createTime": "2021-08-16 22:11:33",
+    "updateTime": "2021-10-10 12:19:40",
+    "deleted": 0,
+    "openId": null,
+    "unionId": null,
+    "sessionKey": null,
+    "name": "文超",
+    "infoComplete": 1,
+    "gender": null,
+    "avatarUrl": null,
+    "nickName": null,
+    "collegeId": 1,
+    "majorId": 1,
+    "clazzName": "软工1902",
+    "grade": 3,
+    "studentId": null,
+    "secondaryDeptId": 2,
+    "jobId": null,
+    "isLock": 0,
+    "token": "eyJhbGciOiJIUzUxMiIsInppcCI6IkdaSVAifQ.H4sIAAAAAAAAAKtWykxRsjLUUUqtKADSZsYmlubGhkamtQAnwjZ3GQAAAA.rGc7ariLK9w8X_UKsLqtqfu3-RVghsu9nDpgBdkxTTnslyuGtMc-3LlKLAEgmNv6dZ3cTyUFrkrskX3WNLxVnw",
+    "collegeName": null,
+    "majorName": null,
+    "secondaryDeptName": null,
+    "roleId": null,
+    "roleCategory": null,
+    "major": {
+      "id": 1,
+      "name": "计算机学院",
+      "collegeId": null
+    },
+    "secondaryDept": {
+      "id": 2,
+      "name": "实验中心",
+      "collegeId": null
+    },
+    "college": {
+      "id": 1,
+      "name": "计算机学院"
+    },
+    "roleList": [
+      {
+        "id": 6,
+        "createTime": null,
+        "updateTime": null,
+        "deleted": null,
+        "name": "UNDERGRADUATE",
+        "text": "本科生"
+      },
+      {
+        "id": 1,
+        "createTime": null,
+        "updateTime": null,
+        "deleted": null,
+        "name": "ADMIN",
+        "text": "管理员"
+      }
+    ],
+    "studentJobId": 2019012617
+  }
 }
 ```
 
