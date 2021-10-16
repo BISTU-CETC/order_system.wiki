@@ -98,13 +98,7 @@ get approval/workOrders
 
 请求参数示例：
 
-```json
-{
-    "size":5,
-    "current":1,
-    "title":"测试工单"
-}
-```
+/workOrders?title=hello&size=10&current=1
 
 ### 成功返回
 
