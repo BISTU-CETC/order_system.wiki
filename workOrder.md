@@ -239,6 +239,9 @@ post /workOrder
 | flowId  | int    | 是   |        | 工单对应的流程Id     |
 | content | string | 是   |        | 对工单需求的详细说明 |
 | title   | string | 是   |        | 工单标题             |
+| userSpecifiedId   | string |  否  |        | 如果工单的流程指明了要用户携带额外id，则前端界面需要向用户索要该信息；详见下方说明       |
+
+说明：userSpecifiedId可以是研究生或本科生在发起工单时指定的导师/指导教师的id，后端提供查询教师的接口，前端需要引导用户进行搜索，并将搜索到的教师信息（id）传到此接口。
 
 请求参数示例：
 
@@ -246,7 +249,8 @@ post /workOrder
 {
     "flowId":1,
     "content":"具体内容神略",
-    "title":"申请xxx工单"
+    "title":"申请xxx工单",
+    "userSpecifiedId":12
 }
 ```
 
