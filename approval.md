@@ -18,13 +18,15 @@ put /approval/pass
 | ----------- | ------ | ---- | ------ | ------------ |
 | workOrderId | int    | 是   |        | 待审批工单id |
 | comment     | string | 否   | ""     | 留言         |
+| flowNodeId  | int | 是   | ""     | 工单所处的节点id   |
 
 请求参数示例：
 
 ```json
 {
     "workOrderId":1,
-    "comment":"测试留言"
+    "comment":"测试留言",
+    "flowNodeId":2
 }
 ```
 
@@ -56,13 +58,15 @@ put approval/reject
 | ----------- | ------ | ---- | ------ | ------------ |
 | workOrderId | int    | 是   |        | 待审批工单id |
 | comment     | string | 否   | ""     | 留言         |
+| flowNodeId  | int | 是   | ""     | 工单所处的节点id   |
 
 请求参数示例：
 
 ```json
 {
     "workOrderId":1,
-    "comment":"测试留言"
+    "comment":"测试留言",
+    "flowNodeId":2
 }
 ```
 
