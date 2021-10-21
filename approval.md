@@ -4,69 +4,31 @@
 
 ### 接口说明
 
-审批者调用该接口可将特定工单审批通过
+审批者调用该接口可将特定工单审批通过或不通过
 
 ### 提交地址
 
-put /approval/pass
+put /approval/passOrReject
 
 ### 请求参数
 
 变量定义：
 
-| 字段名      | 类型   | 必输 | 默认值 | 说明         |
-| ----------- | ------ | ---- | ------ | ------------ |
-| workOrderId | int    | 是   |        | 待审批工单id |
-| comment     | string | 否   | ""     | 留言         |
-| flowNodeId  | int | 是   | ""     | 工单所处的节点id   |
+| 字段名      | 类型   | 必输 | 默认值 | 说明                     |
+| ----------- | ------ | ---- | ------ | ------------------------ |
+| workOrderId | int    | 是   |        | 待审批工单id             |
+| comment     | string | 否   | ""     | 留言                     |
+| flowNodeId  | int    | 是   |        | 工单所处的节点id         |
+| operation   | int    | 是   |        | 审批操作，0通过，1不通过 |
 
 请求参数示例：
 
 ```json
 {
     "workOrderId":1,
-    "comment":"测试留言",
-    "flowNodeId":2
-}
-```
-
-### 成功返回
-
-```json
-{
-    "code": 200,
-    "message": "成功",
-    "data": null
-}
-```
-
-## 审批不通过
-
-### 接口说明
-
-审批者调用该接口可将特定工单审批不通过
-
-### 提交地址
-
-put approval/reject
-
-### 请求参数
-
-变量定义：
-
-| 字段名      | 类型   | 必输 | 默认值 | 说明         |
-| ----------- | ------ | ---- | ------ | ------------ |
-| workOrderId | int    | 是   |        | 待审批工单id |
-| comment     | string | 否   | ""     | 留言         |
-| flowNodeId  | int | 是   | ""     | 工单所处的节点id   |
-
-请求参数示例：
-
-```json
-{
-    "workOrderId":1,
-    "comment":"测试留言",
-    "flowNodeId":2
+    "comment":"不通过",
+    "flowNodeId":2,
+    "operation":1
 }
 ```
 
@@ -337,4 +299,3 @@ get approval/workOrders
   }
 }
 ```
-
