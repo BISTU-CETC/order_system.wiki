@@ -206,11 +206,11 @@ Content-Disposition: form-data; name="attachment"; filename="试着忘记.mp3"; 
 
 ### 接口说明
 
-使用工单的id下载工单附件
+使用工单的id下载工单附件，该接口没有访问权限，所有用户皆可访问，没有登录也可以访问
 
 ### 提交地址
 
-get /workOrder/attachment/{工单id}
+get /workOrder/attachment/{工单id}/{工单下载加密串}
 
 ### 请求参数
 
