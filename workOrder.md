@@ -212,6 +212,8 @@ Content-Disposition: form-data; name="attachment"; filename="试着忘记.mp3"; 
 
 get /workOrder/attachment/{工单id}/{工单下载加密串}
 
+注意：“工单下载加密串”由查看工单详情接口、查看工单历史详情接口返回。
+
 ### 请求参数
 
 无
