@@ -12,5 +12,8 @@
 
 - 一个项目依赖：  _okHttp3_
 - 一个接口： _**POST**_ :  _/gpu/api/message_   
-- 一个审批逻辑：  type = "system", text = "GPU_SYSTEM", name = "Gpu资源调度管理系统"
-- 一个**ExternalApi**的实现类：
+
+
+
+- 一个审批逻辑： _"Gpu资源调度管理系统"_
+- 一个**ExternalApi**的实现类：_GpuAdminSystemApi_
